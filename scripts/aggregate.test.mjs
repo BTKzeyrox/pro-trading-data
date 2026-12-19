@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { aggregateTicks, toCsv, windowDays } from "./aggregate.mjs";
+import { aggregateTicks, pickS1Days, toCsv, windowDays } from "./aggregate.mjs";
 
 const tick = (iso, bid) => ({ timestamp: Date.parse(iso), bidPrice: bid, askPrice: bid + 0.3 });
 
@@ -20,3 +20,10 @@ test("fenêtre de 30 jours : aujourd'hui compris, +1 jour => -1 jour", () => {
   assert.equal(days[0], "2026-11-20");
 });
 test("CSV avec en-tête", () => assert.match(toCsv([{ time: 1, open: 2, high: 3, low: 1, close: 2, volume: 4 }]), /^time,open,high,low,close,volume\n1,2,3,1,2,4\n$/));
+
+test("pickS1Days : garde les 2 derniers jours avec données (vendredi conservé le week-end)", () => {
+  assert.deepEqual(pickS1Days(["2026-12-16", "2026-12-17", "2026-12-18"], 2), ["2026-12-17", "2026-12-18"]);
+  assert.deepEqual(pickS1Days(["2026-12-18", "2026-12-17", "2026-12-18"], 2), ["2026-12-17", "2026-12-18"]);
+  assert.deepEqual(pickS1Days(["2026-12-18"], 2), ["2026-12-18"]);
+  assert.deepEqual(pickS1Days([], 2), []);
+});

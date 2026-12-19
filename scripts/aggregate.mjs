@@ -21,3 +21,9 @@ export function windowDays(now, days) {
   for (let i = days - 1; i >= 0; i--) out.push(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - i)).toISOString().slice(0, 10));
   return out;
 }
+
+/** Retient les `keepCount` derniers jours ouvrés réellement présents (jamais des jours vides ou le samedi). */
+export function pickS1Days(daysWithData, keepCount) {
+  if (!Number.isFinite(keepCount) || keepCount <= 0) return [];
+  return [...new Set(daysWithData)].sort().slice(-Math.floor(keepCount));
+}
