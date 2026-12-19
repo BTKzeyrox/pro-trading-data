@@ -15,10 +15,20 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npm test
-      - run: node scripts/update.mjs
-      - name: Commit
+      - name: Récupère la branche data (données seulement)
         run: |
+          mkdir out && cd out
+          git init -q -b data
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin data && git checkout -q -B data FETCH_HEAD || echo "branche data absente : première exécution"
+      - run: DATA_DIR=out node scripts/update.mjs
+      - name: Publie (un seul commit, historique non conservé : taille constante)
+        run: |
+          cd out
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet; then echo "Rien à publier"; exit 0; fi
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
-          git add -A xauusd
-          git diff --cached --quiet || (git commit -m "Données XAUUSD $(date -u +%F\ %H:%M) UTC" && git push)
+          git checkout -q --orphan next
+          git commit -qm "Données XAUUSD $(date -u '+%F %H:%M') UTC"
+          git push -q -f origin next:data
