@@ -2,9 +2,8 @@
  "symbol": "XAUUSD",
  "source": "Dukascopy (ticks, BID)",
  "keepDays": 30,
- "updatedAt": 1797629496,
+ "updatedAt": 1797642852,
  "days": [
-  "2026-11-19",
   "2026-11-20",
   "2026-11-22",
   "2026-11-23",
