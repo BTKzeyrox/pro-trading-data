@@ -22,7 +22,7 @@ jobs:
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git fetch -q --depth 1 origin data && git checkout -q -B data FETCH_HEAD || echo "branche data absente : première exécution"
       - run: DATA_DIR=out node scripts/update.mjs
-      - name: Publie (un seul commit, historique non conservé : taille constante)
+      - name: "Publie (un seul commit, historique non conservé, taille constante)"
         run: |
           cd out
           git add -A
