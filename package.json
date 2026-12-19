@@ -2,6 +2,6 @@
   "name": "pro-trading-data",
   "private": true,
   "type": "module",
-  "scripts": { "update": "node scripts/update.mjs", "test": "node --test scripts/aggregate.test.mjs" },
+  "scripts": { "update": "node scripts/update.mjs", "test": "node --test scripts/aggregate.test.mjs scripts/symbols.test.mjs" },
   "dependencies": { "dukascopy-node": "^1.46.0" }
 }

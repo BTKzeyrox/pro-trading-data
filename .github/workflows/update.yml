@@ -1,4 +1,4 @@
-name: Mise à jour Dukascopy XAUUSD
+name: Mise à jour Dukascopy (XAUUSD, BTCUSD, EURUSD, GBPUSD, USDJPY)
 on:
   schedule:
     - cron: "7 * * * *"
@@ -8,7 +8,7 @@ permissions: { contents: write }
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,5 +30,5 @@ jobs:
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
           git checkout -q --orphan next
-          git commit -qm "Données XAUUSD $(date -u '+%F %H:%M') UTC"
+          git commit -qm "Données Dukascopy $(date -u '+%F %H:%M') UTC"
           git push -q -f origin next:data
